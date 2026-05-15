@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CF Wrapped — Results</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Additional style for back button */
+    .back-nav {
+      margin-bottom: 24px;
+      margin-top: 24px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: color var(--transition);
+    }
+    .back-btn:hover {
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="back-nav">
+      <a href="index.html" class="back-btn">← Search another handle</a>
+    </div>
+
+    <!-- ── Loading ── -->
+    <div id="loading-overlay" class="visible">
+      <div class="loader-spinner"></div>
+      Fetching your stats…
+    </div>
+
+    <!-- ── Results ── -->
+    <section id="results">
+
+      <!-- User profile strip -->
+      <div class="user-profile">
+        <img class="user-avatar" id="user-avatar" src="" alt="avatar">
+        <div class="user-info">
+          <div class="user-handle-wrapper">
+            <span class="user-handle" id="user-handle"></span>
+            <span class="user-rating-pill" id="user-curr-rating-pill" style="display:none;"></span>
+          </div>
+          <div class="user-meta" id="user-meta"></div>
+        </div>
+        <div class="user-rank-wrapper">
+          <span class="user-rank-badge" id="user-rank-badge"></span>
+          <span class="user-peak-pill" id="user-peak-rating-pill" style="display:none;"></span>
+        </div>
+      </div>
+
+      <!-- Heatmap -->
+      <div class="stat-card" style="margin-bottom: 24px; padding: 20px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+          <span class="card-label" style="margin-bottom: 0;">Submission Activity (Last 365 Days)</span>
+          <span id="heatmap-total-subs" style="color: var(--text-secondary); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 700;"></span>
+        </div>
+        <div class="heatmap-wrapper">
+          <div id="heatmap" class="heatmap-grid"></div>
+        </div>
+      </div>
+
+      <!-- All-time stats -->
+      <p class="section-title">All-time stats</p>
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <span class="card-icon">⭐</span>
+          <span class="card-label">Current Rating</span>
+          <span class="card-value highlight" id="curr-rating"></span>
+        </div>
+
+        <div class="stat-card">
+          <span class="card-icon">🏆</span>
+          <span class="card-label">Best Rating</span>
+          <span class="card-value" id="best-rating"></span>
+        </div>
+
+        <div class="stat-card">
+          <span class="card-icon">🥇</span>
+          <span class="card-label">Best Rank</span>
+          <span class="card-value" id="best-rank"></span>
+        </div>
+
+        <div class="stat-card">
+          <span class="card-icon">📅</span>
+          <span class="card-label">Total Contests</span>
+          <span class="card-value" id="no-of-contests"></span>
+        </div>
+
+        <div class="stat-card">
+          <span class="card-icon">📈</span>
+          <span class="card-label">Biggest Jump</span>
+          <span class="card-value positive" id="best-gain"></span>
+        </div>
+
+        <div class="stat-card">
+          <span class="card-icon">📉</span>
+          <span class="card-label">Biggest Fall</span>
+          <span class="card-value negative" id="worst-fall"></span>
+        </div>
+
+        <div class="stat-card">
+          <span class="card-icon">🎯</span>
+          <span class="card-label">Accuracy</span>
+          <span class="card-value" id="acceptance-rate"></span>
+        </div>
+
+        <div class="stat-card">
+          <span class="card-icon">🏅</span>
+          <span class="card-label">Win Rate</span>
+          <span class="card-value" id="contest-win-rate"></span>
+        </div>
+
+        <div class="stat-card">
+          <span class="card-icon">🧩</span>
+          <span class="card-label">Avg Difficulty</span>
+          <span class="card-value" id="avg-problem-rating"></span>
+        </div>
+
+        <div class="stat-card">
+          <span class="card-icon">🕐</span>
+          <span class="card-label">Most Active</span>
+          <span class="card-value" id="most-active-hour" style="font-size:1rem"></span>
+        </div>
+
+        <div class="stat-card">
+          <span class="card-icon">🏷️</span>
+          <span class="card-label">Favourite Tag</span>
+          <span class="card-value" id="favorite-tag" style="font-size:1rem"></span>
+        </div>
+
+        <div class="stat-card">
+          <span class="card-icon">🔥</span>
+          <span class="card-label">Hardest Solved</span>
+          <span class="card-value" id="hardest-solved" style="font-size:0.85rem; line-height:1.4"></span>
+        </div>
+
+        <div class="stat-card wide">
+          <span class="card-icon">📊</span>
+          <span class="card-label">Verdict Breakdown</span>
+          <div class="verdict-chips" id="verdict-counts"></div>
+        </div>
+
+        <div class="stat-card wide">
+          <span class="card-icon">📡</span>
+          <span class="card-label">Last 5 Contests — Avg Rank</span>
+          <span class="card-value" id="avg-rank"></span>
+          <span class="card-sub" id="avg-rating-change"></span>
+        </div>
+
+      </div>
+
+      <!-- Year breakdown -->
+      <p class="section-title">Year breakdown</p>
+      <div class="year-section">
+        <div class="year-tabs-wrapper">
+          <div class="year-tabs" id="year-tabs"></div>
+        </div>
+
+        <div class="year-stats-grid" id="year-stats-grid">
+
+          <div class="stat-card">
+            <span class="card-icon">📤</span>
+            <span class="card-label">Submissions</span>
+            <span class="card-value" id="year-num-submissions"></span>
+          </div>
+
+          <div class="stat-card">
+            <span class="card-icon">✅</span>
+            <span class="card-label">Unique Accepted</span>
+            <span class="card-value positive" id="year-num-accepted"></span>
+          </div>
+
+          <div class="stat-card">
+            <span class="card-icon">🚀</span>
+            <span class="card-label">Peak Rating</span>
+            <span class="card-value" id="year-highest-rating"></span>
+          </div>
+
+          <div class="stat-card">
+            <span class="card-icon">↕️</span>
+            <span class="card-label">Peak vs Last Year</span>
+            <span class="card-value" id="year-peak-change"></span>
+          </div>
+
+          <div class="sparkline-wrapper">
+            <div class="sparkline-title">📈 Rating Timeline</div>
+            <canvas id="rating-chart"></canvas>
+            <div class="sparkline-empty" id="sparkline-empty" style="display:none">No contests this year</div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast"></div>
+
+  <script src="result.js"></script>
+</body>
+</html>

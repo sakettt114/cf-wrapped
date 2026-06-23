@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🏆 Codeforces Wrapped
 
-## Getting Started
+A sleek, dynamic, "Spotify Wrapped"-style web application that visualizes a user's competitive programming journey on Codeforces. Built with **Next.js**, **React**, and modern CSS.
 
-First, run the development server:
+## ✨ Features
+
+- **Story Mode Analytics**: Engaging, slide-by-slide presentation of your Codeforces stats, including "Personality" and "Rival Topics" insights.
+- **Interactive Heatmap**: Visualizes your daily submission activity over time, similar to GitHub's contribution graph.
+- **Rating Progression**: Visuals showing your rating changes and peak ratings throughout your competitive programming journey.
+- **Milestones & Breakthroughs**: Identifies your best contest performances, longest streaks, and problem-solving milestones.
+- **Sharable Snapshots**: Generate and download an image of your final Wrapped summary to share with friends or on social media.
+- **Premium Aesthetics**: A responsive, beautifully designed dark-mode interface with smooth transitions and micro-animations.
+
+## 🛠️ Tech Stack
+
+- **Framework**: [Next.js 16](https://nextjs.org/) (App Router)
+- **UI Library**: [React 19](https://react.dev/)
+- **Styling**: Custom CSS (`globals.css`) and [Tailwind CSS v4](https://tailwindcss.com/)
+- **Image Generation**: [`html-to-image`](https://www.npmjs.com/package/html-to-image) for rendering shareable statistic cards
+- **Data Source**: Official [Codeforces API](https://codeforces.com/apiHelp)
+
+## 📁 Project Structure
+
+```text
+cf-wrapped/
+├── app/
+│   ├── api/
+│   │   └── wrapped/
+│   │       └── [handle]/
+│   │           └── route.js     # Backend logic fetching & crunching CF API data
+│   ├── result/
+│   │   └── page.js              # The "Wrapped" UI presentation (slides, charts, heatmap)
+│   ├── globals.css              # Global styling, tokens, and animations
+│   ├── layout.js                # Root HTML layout
+│   └── page.js                  # Landing page for entering the CF handle
+├── public/                      # Static assets and icons
+├── next.config.mjs              # Next.js configuration
+├── package.json                 # Project dependencies & scripts
+└── postcss.config.mjs           # PostCSS configuration for Tailwind
+```
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- **Node.js** (v18.17 or higher recommended)
+- **npm** (or yarn/pnpm/bun)
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/your-username/cf-wrapped.git
+cd cf-wrapped
+```
+
+### 2. Install Dependencies
+
+```bash
+npm install
+```
+
+### 3. Run the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser. Enter any valid Codeforces handle (e.g., `tourist`, `Errichto`) to see their competitive programming Wrapped!
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## 🌐 Deployment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The application is fully compatible with serverless deployment platforms. The easiest way to deploy is using [Vercel](https://vercel.com/):
 
-## Learn More
+1. Push your code to a GitHub repository.
+2. Import the project into Vercel.
+3. Vercel will automatically detect Next.js and configure the correct build settings (`next build`).
+4. Click **Deploy**.
 
-To learn more about Next.js, take a look at the following resources:
+## 🤝 Contributing
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Contributions, issues, and feature requests are welcome!
+If you have ideas for new analytics slides (e.g., programming language statistics, specific algorithm tags breakdown), feel free to fork the repository, make your changes, and open a Pull Request.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📄 License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is licensed under the MIT License.
